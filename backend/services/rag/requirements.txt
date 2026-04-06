@@ -1,0 +1,20 @@
+# RAG System Dependencies
+# 这些包需要添加到主 requirements.txt 中
+
+# LangChain 核心包
+langchain>=0.1.0              # LangChain 核心框架
+langchain-openai>=0.0.5      # OpenAI 集成（用于嵌入）
+langchain-community>=0.0.20  # 社区加载器和向量存储
+langchain-core>=0.1.0        # LangChain 核心类型（Document等）
+
+# 向量数据库
+chromadb>=0.4.0              # Chroma 向量数据库
+
+# 文件处理
+pypdf>=3.17.0                # PDF 文件加载器
+
+# 注意：
+# - OpenAI API Key 需要在环境变量中设置 OPENAI_API_KEY
+# - 确保有足够的磁盘空间存储向量数据
+# - Chroma 需要 SQLite 支持（Python 标准库已包含）
+
