@@ -2,53 +2,22 @@
 
 一个容器化的多用户 AI Notebook 平台，支持在线代码执行、AI 助手和 RAG 知识库功能。
 
-## 📋 项目简介
+## 项目简介
 
 AI Notebook 是一个现代化的在线编程环境，每个用户拥有独立的 Docker 容器，实现完全隔离的执行环境。平台集成了 AI 助手和 RAG（检索增强生成）功能，为用户提供智能的代码辅助和知识检索能力。
 
-### ✨ 核心特性
+### 核心特性
 
-- 🔐 **多用户隔离**：基于 Docker 容器的完全隔离环境
-- 🚀 **实时代码执行**：支持 Python 代码在线执行和结果展示
-- 🤖 **AI 助手集成**：内置 AI 聊天助手，提供代码解释和优化建议
-- 📚 **RAG 知识库**：支持个人和全局知识库的文档检索与问答
-- 📁 **文件管理**：完整的文件 CRUD 操作，支持多种文件格式
-- 🎨 **现代化界面**：基于 Next.js + TailwindCSS 的响应式设计
-- 💾 **数据持久化**：Docker Volume 自动保存用户数据
-- 🔒 **安全认证**：JWT Token 认证机制，保障数据安全
+- **多用户隔离**：基于 Docker 容器的完全隔离环境
+- **实时代码执行**：支持 Python 代码在线执行和结果展示
+- **AI 助手集成**：内置 AI 聊天助手，提供代码解释和优化建议
+- **RAG 知识库**：支持个人和全局知识库的文档检索与问答
+- **文件管理**：完整的文件 CRUD 操作，支持多种文件格式
+- **现代化界面**：基于 Next.js + TailwindCSS 的响应式设计
+- **数据持久化**：Docker Volume 自动保存用户数据
+- **安全认证**：JWT Token 认证机制，保障数据安全
 
-## 🏗️ 技术架构
-
-```
-┌─────────────────────────────────────────────┐
-│              Frontend (Next.js)             │
-│  - Monaco Editor (代码编辑器)                │
-│  - React Components                         │
-│  - Authentication & State Management        │
-└──────────────┬──────────────────────────────┘
-               │ REST API
-┌──────────────▼──────────────────────────────┐
-│          Backend (FastAPI)                  │
-│  - User Authentication (JWT)                │
-│  - Container Management (Docker SDK)        │
-│  - Session Management                       │
-│  - RAG Service (向量检索)                    │
-│  - Storage Management (Volume/S3)           │
-└──────────────┬──────────────────────────────┘
-               │ Docker API
-┌──────────────▼──────────────────────────────┐
-│       User Containers (Isolated)            │
-│  - Jupyter Kernel                           │
-│  - File System API                          │
-│  - Pre-installed Libraries:                 │
-│    • PyTorch, NumPy, Pandas                 │
-│    • Matplotlib, Seaborn, Plotly            │
-│    • OpenCV, Pillow                         │
-│    • TensorBoard, WandB                     │
-└─────────────────────────────────────────────┘
-```
-
-## 📦 项目结构
+## 项目结构
 
 ```
 AI Notebook/
@@ -86,7 +55,7 @@ AI Notebook/
     └── *.ipynb             # 示例 Notebook
 ```
 
-## 🚀 快速开始
+## 快速开始
 
 ### 前置要求
 
@@ -145,30 +114,6 @@ npm run dev
 
 访问应用：http://localhost:3000
 
-## 📡 API 使用指南
-
-### 用户认证
-
-#### 注册用户
-```bash
-curl -X POST "http://localhost:8000/register" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "testuser",
-    "password": "test123"
-  }'
-```
-
-#### 登录获取 Token
-```bash
-curl -X POST "http://localhost:8000/login" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "testuser",
-    "password": "test123"
-  }'
-```
-
 ### 会话管理
 
 #### 启动会话（创建容器）
@@ -195,9 +140,9 @@ curl -X POST "http://localhost:8000/session/stop" \
 
 更多 API 详情请访问 [后端 API 文档](backend/README.md)。
 
-## 🤖 AI 功能
+## AI 
 
-### AI 助手
+### AI 
 - 代码解释和优化建议
 - 错误调试帮助
 - 编程问题解答
@@ -210,7 +155,7 @@ curl -X POST "http://localhost:8000/session/stop" \
 
 支持的文档格式：PDF、Word、Markdown、TXT 等
 
-## 💾 数据存储
+## 数据存储
 
 ### Docker Volume
 - 每个用户拥有独立的 Volume：`user_{user_id}_vol`
@@ -223,7 +168,7 @@ curl -X POST "http://localhost:8000/session/stop" \
 - 生产环境建议使用 PostgreSQL
 - 存储用户信息、会话状态等元数据
 
-## 🔐 安全特性
+## 安全特性
 
 - JWT Token 认证
 - bcrypt 密码加密
@@ -231,7 +176,7 @@ curl -X POST "http://localhost:8000/session/stop" \
 - 每个容器独立认证 token
 - CORS 跨域保护
 
-## 🧪 测试
+## 测试
 
 ### 后端测试
 ```bash
@@ -245,7 +190,7 @@ cd frontend
 npm test
 ```
 
-## 📝 开发指南
+## 开发指南
 
 ### 后端开发
 
@@ -278,7 +223,7 @@ npm test
 - **图像处理**：OpenCV, Pillow, scikit-image
 - **实验跟踪**：TensorBoard, Weights & Biases
 
-## 🐛 故障排查
+## 故障排查
 
 ### 常见问题
 
@@ -310,11 +255,11 @@ docker images | grep notebook-agent
 
 更多问题请参考各子模块的 README 文档。
 
-## 📄 许可证
+## 许可证
 
 MIT License
 
-## 👥 贡献指南
+## 贡献指南
 
 欢迎提交 Issue 和 Pull Request！
 
@@ -324,7 +269,7 @@ MIT License
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 开启 Pull Request
 
-## 📞 联系方式
+## 联系方式
 
 如有问题或建议，请通过以下方式联系：
 - 提交 GitHub Issue
@@ -332,4 +277,4 @@ MIT License
 
 ---
 
-**享受 AI 驱动的编程体验！** 🚀
+**享受 AI 驱动的编程体验！** 
